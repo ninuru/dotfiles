@@ -3,6 +3,7 @@ require("set")
 require("remap")
 
 require("lazy_init")
+require("tabs").setup()
 
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
@@ -93,7 +94,9 @@ autocmd("FileType", {
 -- bg must be either "none" or a hex color like "#000000"
 local function apply_bg()
     local ok, cfg = pcall(require, "config")
-    local bg = (ok and cfg.background) or "#000000"  -- fallback
+    local bg = (ok and cfg.background)
+
+    if not bg then return end
 
     -- main editor
     vim.api.nvim_set_hl(0, "Normal",   { bg = bg })
