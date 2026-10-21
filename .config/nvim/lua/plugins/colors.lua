@@ -13,6 +13,7 @@ return {
     { "projekt0n/github-nvim-theme" },
     { "sainnhe/gruvbox-material" },
     { "morhetz/gruvbox" },
+    { "nickkadutskyi/jb.nvim" },
     {
         "rose-pine/neovim",
         config = function()
@@ -35,7 +36,6 @@ return {
     { "ficcdaf/ashen.nvim", },
     { "navarasu/onedark.nvim", },
     { "olimorris/onedarkpro.nvim", },
-    { "nyoom-engineering/oxocarbon.nvim", },
     { "sainnhe/everforest", },
     { "ember-theme/nvim", },
     { "niyabits/calvera-dark.nvim", },
@@ -163,7 +163,23 @@ return {
             require("lualine").setup({
                 options = {
                     theme = config.lualine.theme,
-                }
+                    globalstatus = true,
+                    component_separators = { left = "\u{2502}", right = "\u{2502}" },
+                    section_separators = { left = "", right = "" },
+                },
+                sections = {
+                    lualine_a = { "mode" },
+                    lualine_b = { "branch", "diff", "diagnostics" },
+                    lualine_c = { { "filename", path = 1 } },
+                    lualine_x = {
+                        { "lsp_status", icon = "", symbols = { done = "" } },
+                        "encoding",
+                        { "fileformat", cond = function() return vim.bo.fileformat ~= "unix" end },
+                        "filetype",
+                    },
+                    lualine_y = { "progress" },
+                    lualine_z = { "location" },
+                },
             })
         end
     },
