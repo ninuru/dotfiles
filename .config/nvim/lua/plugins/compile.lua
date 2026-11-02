@@ -17,7 +17,7 @@ return {
     ---@type CompileModeOpts
     vim.g.compile_mode = {
         input_word_completion = true,
-        baleia_setup = true,
+        ansi_color = { kind = "render" },
         default_command = "",
         focus_compilation_buffer = true,
         bang_expansion = true,

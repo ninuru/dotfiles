@@ -32,7 +32,10 @@ local function set_hls()
     local base = bg or (dark and 0x000000 or 0xffffff)
     local fg = get("Normal", "fg") or (dark and 0xffffff or 0x000000)
     local dim = get("Comment", "fg") or blend(base, fg, 0.5)
-    tab_bg = { A = blend(base, fg, 0.12), I = blend(base, fg, 0.05) }
+    local ok, cfg = pcall(require, "config")
+    local o = ok and cfg.overrides() or {}
+    local menu = o.menu and tonumber(o.menu:sub(2), 16)
+    tab_bg = { A = blend(base, fg, 0.12), I = menu or blend(base, fg, 0.05) }
     vim.api.nvim_set_hl(0, "TabsFill", { fg = dim, bg = bg })
     vim.api.nvim_set_hl(0, "TabsA", { fg = fg, bg = tab_bg.A, bold = true })
     vim.api.nvim_set_hl(0, "TabsI", { fg = dim, bg = tab_bg.I })
@@ -46,6 +49,8 @@ local function set_hls()
     vim.api.nvim_set_hl(0, "NvimTreeCursorLine", { bg = tab_bg.A })
     vim.api.nvim_set_hl(0, "NvimTreeOpenedHL", { fg = fg, bold = true })
     vim.api.nvim_set_hl(0, "NvimTreeGitIgnoredIcon", { fg = dim })
+    vim.api.nvim_set_hl(0, "NvimTreeExecFile", { link = "NvimTreeNormal" })
+    vim.api.nvim_set_hl(0, "NvimTreeImageFile", { link = "NvimTreeNormal" })
 end
 
 local function icon_hl(group, s)

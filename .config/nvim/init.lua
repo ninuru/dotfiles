@@ -3,7 +3,6 @@ require("set")
 require("remap")
 
 require("lazy_init")
-require("tabs").setup()
 
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
@@ -91,70 +90,40 @@ autocmd("FileType", {
 })
 
 
--- bg must be either "none" or a hex color like "#000000"
+local function set_bg(groups, bg)
+    for _, g in ipairs(groups) do
+        local hl = vim.api.nvim_get_hl(0, { name = g, link = false })
+        hl.bg = bg
+        vim.api.nvim_set_hl(0, g, hl)
+    end
+end
+
+local editor_groups = {
+    "Normal", "NormalNC", "MsgArea", "MsgSeparator",
+    "LineNr", "LineNrAbove", "LineNrBelow", "CursorLineNr",
+    "SignColumn", "FoldColumn", "CursorLineSign", "CursorLineFold",
+}
+
+local menu_groups = {
+    "NormalFloat", "FloatBorder", "FloatTitle", "WildMenu",
+    "Pmenu", "PmenuSbar", "PmenuExtra", "PmenuKind",
+    "NvimTreeNormal", "NvimTreeNormalNC", "NvimTreeEndOfBuffer", "NvimTreeSignColumn",
+    "TelescopeNormal", "TelescopeBorder", "TelescopeTitle",
+    "TelescopePromptNormal", "TelescopePromptBorder", "TelescopePromptTitle",
+    "TelescopeResultsNormal", "TelescopeResultsBorder", "TelescopeResultsTitle",
+    "TelescopePreviewNormal", "TelescopePreviewBorder", "TelescopePreviewTitle",
+    "LazyNormal", "MasonNormal", "WhichKeyNormal", "WhichKeyBorder",
+    "TroubleNormal", "TroubleNormalNC", "DiagnosticFloatingHint",
+}
+
 local function apply_bg()
     local ok, cfg = pcall(require, "config")
-    local bg = (ok and cfg.background)
-
-    if not bg then return end
-
-    -- main editor
-    vim.api.nvim_set_hl(0, "Normal",   { bg = bg })
-    vim.api.nvim_set_hl(0, "NormalNC", { bg = bg })
-
-    -- floats (includes many UI popups)
-    vim.api.nvim_set_hl(0, "NormalFloat", { bg = bg })
-    vim.api.nvim_set_hl(0, "FloatBorder", { bg = bg })
-
-    -- command line / command bar + messages
-    -- (some groups exist only on newer nvim; pcall avoids errors)
-    pcall(vim.api.nvim_set_hl, 0, "Cmdline",       { bg = bg })
-    pcall(vim.api.nvim_set_hl, 0, "CmdlineNormal", { bg = bg })
-    pcall(vim.api.nvim_set_hl, 0, "MsgArea",       { bg = bg })
-    pcall(vim.api.nvim_set_hl, 0, "MsgSeparator",  { bg = bg })
-    vim.api.nvim_set_hl(0, "WildMenu", { bg = bg })
-
-    -- completion menu (popup menu)
-    -- PmenuSel/PmenuThumb keep the colorscheme's contrasting colors,
-    -- otherwise the selected entry is invisible against the menu bg
-    vim.api.nvim_set_hl(0, "Pmenu",      { bg = bg })
-    vim.api.nvim_set_hl(0, "PmenuSbar",  { bg = bg })
-
-    -- nvim-tree
-    vim.api.nvim_set_hl(0, "NvimTreeNormal",   { bg = bg })
-    vim.api.nvim_set_hl(0, "NvimTreeNormalNC", { bg = bg })
-
-    -- line numbers
-    vim.api.nvim_set_hl(0, "LineNr",        { bg = bg })
-    vim.api.nvim_set_hl(0, "CursorLineNr",  { bg = bg })
-
-    -- newer nvim versions
-    pcall(vim.api.nvim_set_hl, 0, "LineNrAbove", { bg = bg })
-    pcall(vim.api.nvim_set_hl, 0, "LineNrBelow", { bg = bg })
-
-    -- columns left of line numbers
-    vim.api.nvim_set_hl(0, "SignColumn", { bg = bg })
-    vim.api.nvim_set_hl(0, "FoldColumn", { bg = bg })
-
-    -- also needed on many setups (cursorline variants)
-    pcall(vim.api.nvim_set_hl, 0, "CursorLineSign", { bg = bg })
-    pcall(vim.api.nvim_set_hl, 0, "CursorLineFold", { bg = bg })
-
-
-    -- current line highlight (otherwise you get a mismatched stripe)
-    vim.api.nvim_set_hl(0, "CursorLine", { bg = bg })
-
-    -- telescope
-    for _, g in ipairs({
-        "TelescopeNormal",
-        "TelescopeBorder",
-        "TelescopePromptNormal",
-        "TelescopePromptBorder",
-        "TelescopeResultsNormal",
-        "TelescopePreviewNormal",
-    }) do
-        vim.api.nvim_set_hl(0, g, { bg = bg })
-    end
+    if not ok then return end
+    local o = cfg.overrides()
+    if o.editor then set_bg(editor_groups, o.editor) end
+    if o.menu then set_bg(menu_groups, o.menu) end
+    vim.api.nvim_set_hl(0, "@lsp.type.variable.rust", {})
+    vim.api.nvim_set_hl(0, "@lsp.typemod.variable.mutable.rust", { italic = true })
 end
 
 autocmd('ColorScheme', {
@@ -163,3 +132,5 @@ autocmd('ColorScheme', {
 })
 
 apply_bg()
+
+require("tabs").setup()

@@ -13,7 +13,7 @@ return {
             "saadparwaiz1/cmp_luasnip",
             "j-hui/fidget.nvim",
             "windwp/nvim-autopairs",
-            "numToStr/Comment.nvim",
+            -- "numToStr/Comment.nvim",
         },
 
         config = function()
@@ -125,7 +125,7 @@ return {
             })
 
             -- Commentary
-            require('Comment').setup()
+            -- require('Comment').setup()
         end
     },
     {

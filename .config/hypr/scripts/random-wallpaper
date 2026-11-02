@@ -3,7 +3,7 @@
 WALLPAPER_DIR="$HOME/wallpapers/"
 INDEX_FILE="$HOME/.cache/wallpaper-index"
 
-mapfile -t WALLPAPERS < <(find "$WALLPAPER_DIR" -type f | sort)
+mapfile -t WALLPAPERS < <(find "$WALLPAPER_DIR" -type f | sort | grep -v disabled)
 COUNT=${#WALLPAPERS[@]}
 
 if [[ $COUNT -eq 0 ]]; then
