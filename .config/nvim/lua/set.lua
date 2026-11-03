@@ -32,6 +32,7 @@ vim.opt.isfname:append("@-@")
 vim.opt.updatetime = 50
 
 vim.opt.colorcolumn = "180"
+vim.opt.cmdheight = 0
 
 -- the built-in sql ftplugin maps <C-C>x and <Left>/<Right> in insert mode
 vim.g.omni_sql_no_default_maps = 1

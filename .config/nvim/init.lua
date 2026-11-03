@@ -108,12 +108,15 @@ local menu_groups = {
     "NormalFloat", "FloatBorder", "FloatTitle", "WildMenu",
     "Pmenu", "PmenuSbar", "PmenuExtra", "PmenuKind",
     "NvimTreeNormal", "NvimTreeNormalNC", "NvimTreeEndOfBuffer", "NvimTreeSignColumn",
+    "LazyNormal", "MasonNormal", "WhichKeyNormal", "WhichKeyBorder",
+    "TroubleNormal", "TroubleNormalNC", "DiagnosticFloatingHint",
+}
+
+local telescope_groups = {
     "TelescopeNormal", "TelescopeBorder", "TelescopeTitle",
     "TelescopePromptNormal", "TelescopePromptBorder", "TelescopePromptTitle",
     "TelescopeResultsNormal", "TelescopeResultsBorder", "TelescopeResultsTitle",
     "TelescopePreviewNormal", "TelescopePreviewBorder", "TelescopePreviewTitle",
-    "LazyNormal", "MasonNormal", "WhichKeyNormal", "WhichKeyBorder",
-    "TroubleNormal", "TroubleNormalNC", "DiagnosticFloatingHint",
 }
 
 local function apply_bg()
@@ -122,6 +125,7 @@ local function apply_bg()
     local o = cfg.overrides()
     if o.editor then set_bg(editor_groups, o.editor) end
     if o.menu then set_bg(menu_groups, o.menu) end
+    if o.menu or o.editor then set_bg(telescope_groups, o.menu or o.editor) end
     vim.api.nvim_set_hl(0, "@lsp.type.variable.rust", {})
     vim.api.nvim_set_hl(0, "@lsp.typemod.variable.mutable.rust", { italic = true })
 end
@@ -132,5 +136,32 @@ autocmd('ColorScheme', {
 })
 
 apply_bg()
+
+vim.api.nvim_create_user_command("Bg", function(opts)
+    local kind, value = opts.fargs[1], opts.fargs[2]
+    if kind ~= "editor" and kind ~= "menu" then
+        vim.notify("usage: Bg editor|menu <#rrggbb|none|reset>", vim.log.levels.ERROR)
+        return
+    end
+    local cfg = require("config")
+    local scheme = vim.g.colors_name
+    local overrides = cfg.colorscheme_overrides[scheme] or {}
+    if value == nil or value == "reset" then
+        value = (cfg.colorscheme_overrides._ or {})[kind]
+    elseif value == "none" then
+        value = "NONE"
+    end
+    local updated = vim.tbl_extend("force", {}, overrides)
+    updated[kind] = value
+    cfg.colorscheme_overrides[scheme] = updated
+    vim.cmd.colorscheme(scheme)
+    vim.notify(string.format("%s %s = %s", scheme, kind, tostring(value)))
+end, {
+    nargs = "+",
+    complete = function(_, line)
+        if #vim.split(line, "%s+") <= 2 then return { "editor", "menu" } end
+        return { "none", "reset" }
+    end,
+})
 
 require("tabs").setup()

@@ -6,15 +6,14 @@ local M = {
     colorscheme = "kanagawa",
     colorscheme_overrides = {
         _ = {
-            editor = "#000000",
+            --editor = "#000000",
+            --editor = "#05080C",
+            editor = "#030303",
         },
         jb = {
             -- editor = "#0F1011",
             -- menu = "#23252E",
         }
-    },
-    lualine = {
-        theme = 'auto',
     },
 }
 
