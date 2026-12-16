@@ -14,6 +14,7 @@ hl.bind(mainMod .. " + C",     hl.dsp.exec_cmd("hyprpicker | wl-copy"))
 hl.bind(mainMod .. " + L",     hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + V",     hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + W",     hl.dsp.exec_cmd(scriptsDir .. "/random-wallpaper"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(scriptsDir .. "/random-wallpaper --random"))
 
 -- Toggle waybar visibility (SIGUSR1 flips its show/hide state)
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))

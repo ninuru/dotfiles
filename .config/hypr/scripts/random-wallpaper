@@ -15,7 +15,30 @@ if [[ -z "$CURRENT_INDEX" || "$CURRENT_INDEX" -lt 0 || "$CURRENT_INDEX" -ge "$CO
     CURRENT_INDEX=0
 fi
 
-NEXT_INDEX=$(( (CURRENT_INDEX + 1) % COUNT ))
+if [[ "$1" == "--random" ]]; then
+    BAG_FILE="$HOME/.cache/wallpaper-bag"
+    mapfile -t BAG 2>/dev/null < "$BAG_FILE"
+    NEXT_INDEX=-1
+    while [[ $NEXT_INDEX -lt 0 ]]; do
+        if [[ ${#BAG[@]} -eq 0 ]]; then
+            mapfile -t BAG < <(shuf -e -- "${WALLPAPERS[@]}")
+            if [[ $COUNT -gt 1 && "${BAG[0]}" == "${WALLPAPERS[$CURRENT_INDEX]}" ]]; then
+                BAG=("${BAG[@]:1}" "${BAG[0]}")
+            fi
+        fi
+        CANDIDATE=${BAG[0]}
+        BAG=("${BAG[@]:1}")
+        for i in "${!WALLPAPERS[@]}"; do
+            if [[ "${WALLPAPERS[$i]}" == "$CANDIDATE" ]]; then
+                NEXT_INDEX=$i
+                break
+            fi
+        done
+    done
+    printf '%s\n' "${BAG[@]}" > "$BAG_FILE"
+else
+    NEXT_INDEX=$(( (CURRENT_INDEX + 1) % COUNT ))
+fi
 echo "$NEXT_INDEX" > "$INDEX_FILE"
 
 hyprctl hyprpaper wallpaper ,"${WALLPAPERS[$NEXT_INDEX]}"
