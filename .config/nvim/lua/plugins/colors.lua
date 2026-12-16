@@ -11,6 +11,7 @@ return {
         }
     },
     { "projekt0n/github-nvim-theme" },
+    { "boonyarit-iamsaard/dark-2026.nvim" },
     { "sainnhe/gruvbox-material" },
     { "morhetz/gruvbox" },
     { "nickkadutskyi/jb.nvim" },
@@ -97,42 +98,7 @@ return {
         opts = {},
     },
 
-    {
-        "catppuccin/nvim",
-        name = "catppuccin",
-        priority = 1000,
-        opts = {
-            no_italic = true,
-            term_colors = true,
-            transparent_background = false,
-            styles = {
-                comments = {},
-                conditionals = {},
-                loops = {},
-                functions = {},
-                keywords = {},
-                strings = {},
-                variables = {},
-                numbers = {},
-                booleans = {},
-                properties = {},
-                types = {},
-            },
-            color_overrides = {
-                all = {
-                    base = "#181926",
-                },
-                -- mocha = {
-                --     base = "#000000",
-                --     mantle = "#000000",
-                --     crust = "#000000",
-                -- },
-            },
-            integrations = {
-            },
-        },
-
-    },
+    { "catppuccin/nvim", },
     {
         "xiantang/darcula-dark.nvim",
         config = function()

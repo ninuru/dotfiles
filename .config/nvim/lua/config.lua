@@ -6,9 +6,10 @@ local M = {
     colorscheme = "kanagawa",
     colorscheme_overrides = {
         _ = {
-            --editor = "#000000",
-            --editor = "#05080C",
-            editor = "#030303",
+            menu = "#000000",
+            editor = "#0B0B0B",
+            --menu = "#0C0C0D",
+            --editor = "#0F1011",
         },
         jb = {
             -- editor = "#0F1011",
