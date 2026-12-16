@@ -75,5 +75,7 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,
         disable_hyprland_logo   = false,
+        -- Keep fullscreen/maximized mode when cycling to another tiled window.
+        on_focus_under_fullscreen = 1,
     },
 })
