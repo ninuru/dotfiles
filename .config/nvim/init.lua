@@ -164,4 +164,3 @@ end, {
     end,
 })
 
-require("tabs").setup()

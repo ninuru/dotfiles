@@ -49,7 +49,10 @@ return {
                     },
                 },
                 filters = {
-                    dotfiles = true,
+                    custom = {
+                        "^\\.git$"
+                    },
+                    dotfiles = false,
                 },
             })
         end

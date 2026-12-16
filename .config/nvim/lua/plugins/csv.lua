@@ -19,4 +19,12 @@ return {
     },
   },
   cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
+  init = function()
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = { "csv", "tsv" },
+      callback = function(args)
+        require("csvview").enable(args.buf)
+      end,
+    })
+  end,
 }
