@@ -2,8 +2,10 @@ local smw  = require("split-monitor-workspaces")
 local apps = require("modules.apps")
 local terminal, fileManager, menu, scriptsDir, mainMod = apps.terminal, apps.fileManager, apps.menu, apps.scriptsDir, apps.mainMod
 
-hl.bind(mainMod .. " + T",     hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + PLUS",  hl.dsp.exec_cmd(terminal))
+local terminal_prompt = terminal .. " --temp"
+
+hl.bind(mainMod .. " + T",     hl.dsp.exec_cmd(terminal_prompt))
+hl.bind(mainMod .. " + PLUS",  hl.dsp.exec_cmd(terminal_prompt))
 hl.bind(mainMod .. " + Q",     hl.dsp.window.close())
 hl.bind(mainMod .. " + E",     hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
