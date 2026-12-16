@@ -38,6 +38,11 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(scriptsDir .. "/screenshot.sh
 -- Recording
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprvoice toggle"))
 
+hl.bind(mainMod .. " + ALT + O", hl.dsp.exec_cmd("librepods-ctl noise:off"))
+hl.bind(mainMod .. " + ALT + A", hl.dsp.exec_cmd("librepods-ctl noise:anc"))
+hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("librepods-ctl noise:transparency"))
+hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd("librepods-ctl noise:adaptive"))
+
 -- Toggle window transparency
 local opacity_opaque = false  -- starts transparent (matches decoration config above)
 hl.bind(mainMod .. " + O", function()
