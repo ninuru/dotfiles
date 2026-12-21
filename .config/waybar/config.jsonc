@@ -16,6 +16,7 @@
         "clock",
     ],
     "modules-right": [
+        "custom/recording",
         "custom/yubikey",
         "pulseaudio",
         "network",
@@ -182,6 +183,13 @@
         "escape": true,
         "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
         // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+    },
+    "custom/recording": {
+        "exec": "[ -e \"$XDG_RUNTIME_DIR/record-gif.pid\" ] && echo 'REC' || true",
+        "interval": "once",
+        "signal": 8,
+        "format": "\u25cf {}",
+        "on-click": "$HOME/.config/hypr/scripts/record-gif"
     },
     "custom/yubikey": {
         "exec": "$HOME/.config/waybar/yubikey.sh",

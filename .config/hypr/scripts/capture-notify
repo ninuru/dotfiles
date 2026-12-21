@@ -1,0 +1,12 @@
+#!/bin/bash
+
+file="$1"
+[[ "$file" == *.gif ]] && title="GIF" || title="Screenshot"
+
+resp=$(notify-send -t 10000 -i "$file" -h string:x-canonical-private-synchronous:capture-notify \
+    -A open=Open -A copy="Copy path" -A delete=Delete "$title" "Saved $(basename "$file")")
+case "$resp" in
+    open) xdg-open "$file" ;;
+    copy) wl-copy "$file" ;;
+    delete) rm "$file" ;;
+esac

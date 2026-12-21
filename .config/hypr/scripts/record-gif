@@ -1,0 +1,38 @@
+#!/bin/bash
+
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/record-gif.pid"
+
+if [[ -e "$pidfile" ]]; then
+    kill -INT "$(cat "$pidfile")" 2>/dev/null && exit 0
+    rm -f "$pidfile"
+fi
+
+dir="$(xdg-user-dir PICTURES)/Screenshots"
+tmp="${XDG_RUNTIME_DIR:-/tmp}/record-gif.mp4"
+out="$dir/Recording_$(date +%Y-%m-%d_%H-%M-%S).gif"
+id="string:x-canonical-private-synchronous:capture-notify"
+
+geom=$(slurp -f "%wx%h+%x+%y") || exit 0
+mkdir -p "$dir"
+rm -f "$tmp"
+
+gpu-screen-recorder -w region -region "$geom" -f 30 -o "$tmp" &
+echo $! > "$pidfile"
+pkill -RTMIN+8 waybar
+wait $!
+rm -f "$pidfile"
+pkill -RTMIN+8 waybar
+
+if [[ ! -s "$tmp" ]]; then
+    notify-send -h "$id" -u critical "GIF" "Recording failed"
+    exit 1
+fi
+
+notify-send -h "$id" -t 0 "GIF" "Converting..."
+ffmpeg -y -loglevel error -i "$tmp" \
+    -vf "fps=15,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" \
+    -loop 0 "$out"
+rm -f "$tmp"
+
+wl-copy -t image/gif < "$out"
+exec "$(dirname "$0")/capture-notify" "$out"

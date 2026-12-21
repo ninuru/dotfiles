@@ -32,7 +32,8 @@ hl.bind(mainMod .. " + Tab", function()
 end)
 
 -- Screenshots
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(scriptsDir .. "/screenshot.sh --area"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region --freeze --silent -o " .. os.getenv("HOME") .. "/Pictures/Screenshots -- " .. scriptsDir .. "/capture-notify"))
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(scriptsDir .. "/record-gif"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(scriptsDir .. "/screenshot.sh --active"))
 
 -- Recording
